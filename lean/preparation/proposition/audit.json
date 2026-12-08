@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Singular states and positive definite states both satisfy the density hypothesis when their trace is one.",
+      "clause": "density-operators",
+      "conclusion": "Each such density matrix is subject to the lower bound.",
+      "definitions": "GirardGour.TwoQubitMatrix indexes the four basis vectors by Fin 2 × Fin 2, over ℂ.",
+      "dependencies": "Mathlib's complex matrices, trace, and positive semidefiniteness.",
+      "hypotheses": "Positive semidefiniteness and trace one are exactly the density matrix condition.",
+      "nonvacuity": "The computational-basis product projector |00⟩⟨00| is positive semidefinite with trace one.",
+      "quantifiers": "The statement quantifies over every two-qubit density matrix.",
+      "scope_and_credit": "The state space is the two-qubit space used by Mark W. Girard and Gilad Gour throughout the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The operation sends diagonal computational-basis operators to themselves.",
+      "clause": "partial-transpose",
+      "conclusion": "The resulting operator is the partial transpose used in the two spectral traces.",
+      "definitions": "In the product basis, the entry map swaps the row and column indices of the second qubit.",
+      "dependencies": "The map is an explicit reindexing of Mathlib matrix entries.",
+      "hypotheses": "Both inputs are Hermitian, and the operation preserves Hermiticity.",
+      "nonvacuity": "It is defined on all matrices of the two-qubit shape.",
+      "quantifiers": "The same operation is used for all σ and the intermediate negative part.",
+      "scope_and_credit": "This implements Γ in the selected product basis of the frozen statement and the paper's definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive semidefinite partial transpose has zero negative part and zero negativity.",
+      "clause": "negative-part-and-negativity",
+      "conclusion": "The real value is N(σ) and is nonnegative.",
+      "definitions": "Mathlib's Hermitian matrix negative part applies max(−t,0) on the real spectrum. The real part of its trace equals the trace, and the factor 2 gives the paper's normalization.",
+      "dependencies": "Mathlib's matrix order and continuous functional calculus for the real negative part.",
+      "hypotheses": "The partial transpose of a Hermitian density matrix is Hermitian.",
+      "nonvacuity": "A Bell-state projector gives N(σ)=1 and a product-state projector gives N(σ)=0.",
+      "quantifiers": "The expression is evaluated at the arbitrary density matrix σ.",
+      "scope_and_credit": "The normalization is the displayed definition on p. 1 of Girard and Gour.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When N(σ)=0, B is positive semidefinite with trace zero, hence B=0 and N₂(σ)=0.",
+      "clause": "binegativity",
+      "conclusion": "The resulting real quantity is N₂(σ) of Eq. (1).",
+      "definitions": "B is the first negative part. The second trace takes the negative part after partially transposing B, with coefficient 2.",
+      "dependencies": "The same matrix order, continuous functional calculus, transpose map, and real trace as in negativity.",
+      "hypotheses": "B is positive semidefinite and has a real trace. Its partial transpose remains Hermitian.",
+      "nonvacuity": "The expression is defined for the entire density-matrix domain.",
+      "quantifiers": "The same definition is used for every density matrix.",
+      "scope_and_credit": "Girard and Gour introduce N₂ in Eq. (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ν=0 the parameter c is 0. At ν=1 it is 1.",
+      "clause": "fixed-negativity-parameter",
+      "conclusion": "The resulting c is the parameter of the lower curve.",
+      "definitions": "The Lean binding c is c_ν, the explicit parameter from just below Eq. (8). In the paper it is the concurrence of the equality state σ_{c_ν}.",
+      "dependencies": "The preceding negativity and Mathlib's real square root.",
+      "hypotheses": "The real square root is evaluated on 2ν(ν+1) ≥ 0 because ν ≥ 0.",
+      "nonvacuity": "Both endpoint negativities occur on two-qubit density matrices.",
+      "quantifiers": "For each state the parameter ν is determined by its negativity and c is a function of ν.",
+      "scope_and_credit": "The formula is credited to Girard and Gour, p. 3. The universal quantifier fixes no concurrence for the input state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ν=0 the inequality reads 0 ≤ 0. A Bell state has ν=c_ν=N₂=1.",
+      "clause": "universal-lower-bound",
+      "conclusion": "The curve is less than or equal to N₂(σ), including equality.",
+      "definitions": "The left side uses ν and c_ν from the preceding bindings and the right side uses Eq. (1).",
+      "dependencies": "The definitions of Γ, N, N₂, c_ν and elementary real operations account for the entire expression.",
+      "hypotheses": "The density hypothesis suffices. The squared denominator is 2(c_ν−1/2)²+1/2, which is strictly positive for every real c_ν.",
+      "nonvacuity": "The state family of Eq. (6) attains the displayed bound for each ν in [0,1] by the computations in Eqs. (5) and (7).",
+      "quantifiers": "The displayed comparison is asserted for every state satisfying the two-qubit density condition.",
+      "scope_and_credit": "Girard and Gour propose the universal inequality in Eq. (8), and compute the equality family in Eqs. (5)–(7). The formal inequality is proved by TrureTuring's pinned TwoQubitBinegativityLowerBound.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7ce44bf52d94926059823606eb6216f9e03f36ce4301764c1a173b438f9d8d4a",
+  "repository": "lean4human/L4H-20261208-101902-248E-TwoQubitBinegativityLowerBoundAtFixedNegativity",
+  "reviewer_operation": "site-review-adWs6aRmlmshr4vlJsGroonfZSthz0pXFt2fn0r2H94",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchors account for the full assertion of Eq. (8): the universally quantified density matrices, the second-qubit partial transpose, the negative part and the exact negativity and binegativity normalizations, the scalar parameter, and the correctly directed weak inequality. The paper already computes the attaining family in Eqs. (5)–(7), and the target registers the conjectured comparison.",
+  "source_digest": "9f9d41868f0ca3f0c3e404a6eb1a8a66950880c27e2f5cdf71962c25ab3fedcd",
+  "target_id": "proposition"
+}

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The matrix $\\sigma\\in M_4(\\mathbb{C})$ acts on $\\mathbb{C}^2\\otimes\\mathbb{C}^2$ and is positive semidefinite with trace one.",
+      "id": "density-operators",
+      "lean_fragment": "∀ σ : GirardGour.TwoQubitMatrix, (σ.PosSemidef ∧ σ.trace = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(\\sigma^\\Gamma)_{(i,j),(k,l)}=\\sigma_{(i,l),(k,j)}$",
+      "id": "partial-transpose",
+      "lean_fragment": "fun (i, j) (k, l) => A (i, l) (k, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N(\\sigma)=2\\operatorname{Tr}[(\\sigma^\\Gamma)_-],\\qquad",
+      "id": "negative-part-and-negativity",
+      "lean_fragment": "2 * ((GirardGour.partialTranspose σ)⁻).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_2(\\sigma)=\\operatorname{Tr}[(\\sigma^\\Gamma)_-]+2\\operatorname{Tr}[(((\\sigma^\\Gamma)_-)^\\Gamma)_-].",
+      "id": "binegativity",
+      "lean_fragment": "  let B := (GirardGour.partialTranspose σ)⁻\n  B.trace.re + 2 * ((GirardGour.partialTranspose B)⁻).trace.re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $\\nu=N(\\sigma)$ and $c_\\nu=\\sqrt{2\\nu(\\nu+1)}-\\nu$.",
+      "id": "fixed-negativity-parameter",
+      "lean_fragment": "    let ν := GirardGour.negativity σ\n    let c := Real.sqrt (2 * ν * (ν + 1)) - ν",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\nu}{2}\\left(1+\\frac{c_\\nu}{\\sqrt{(1-c_\\nu)^2+c_\\nu^2}}\\right)\\le N_2(\\sigma).",
+      "id": "universal-lower-bound",
+      "lean_fragment": "ν / 2 * (1 + c / Real.sqrt ((1 - c) ^ 2 + c ^ 2)) ≤ GirardGour.binegativity σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-15657445a7a7b810bfc9b2b86bceb42c012d5794",
+  "reading": {
+    "en": {
+      "contribution": "Equation (8) asks for a universal sharp lower inequality at fixed negativity. The state family in Eq. (6) reaches the bound by the calculations in Eqs. (5) and (7).",
+      "credit": "Mark W. Girard and Gilad Gour posed Eq. (8) in The binegativity of two qubits, arXiv:1701.02724v3, pp. 2–3, and gave the equality family. TrureTuring formalized the universal inequality in TwoQubitBinegativityLowerBound.result at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Figure 2 plots the binegativity against the negativity of two-qubit density matrices. The conjecture identifies the lower boundary of this plot.",
+      "statement": "For a two-qubit density matrix $\\sigma$, let $\\Gamma$ denote partial transposition on the second qubit and $X_-$ the positive semidefinite negative part of a Hermitian matrix $X$. Define the negativity and binegativity by\n$$\nN(\\sigma)=2\\operatorname{Tr}[(\\sigma^\\Gamma)_-],\\qquad\nN_2(\\sigma)=\\operatorname{Tr}[(\\sigma^\\Gamma)_-]+2\\operatorname{Tr}[(((\\sigma^\\Gamma)_-)^\\Gamma)_-].\n$$\nSet $\\nu=N(\\sigma)$ and $c_\\nu=\\sqrt{2\\nu(\\nu+1)}-\\nu$. Girard and Gour conjecture in Eq. (8) that every two-qubit density matrix satisfies\n$$\n\\frac{\\nu}{2}\\left(1+\\frac{c_\\nu}{\\sqrt{(1-c_\\nu)^2+c_\\nu^2}}\\right)\\le N_2(\\sigma).\n$$",
+      "title": "Girard and Gour’s two-qubit binegativity lower bound at fixed negativity"
+    },
+    "zh": {
+      "contribution": "式（8）要求证明固定负性下的普适下界。结合式（5）和式（7）的计算，式（6）的态族达到此下界。",
+      "credit": "Mark W. Girard 与 Gilad Gour 在 arXiv:1701.02724v3 第 2–3 页提出式（8），并给出达到下界的态族。TrureTuring 在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 TwoQubitBinegativityLowerBound.result 中形式化证明了全称不等式。",
+      "motivation": "图 2 比较两量子比特密度矩阵的负性与双重负性。该猜想给出取值区域的下边界。",
+      "statement": "设 $\\sigma$ 为两量子比特密度矩阵，$\\Gamma$ 表示对第二个量子比特取部分转置，$X_-$ 表示厄米矩阵 $X$ 的半正定负部。负性和双重负性的定义为\n$$\nN(\\sigma)=2\\operatorname{Tr}[(\\sigma^\\Gamma)_-],\\qquad\nN_2(\\sigma)=\\operatorname{Tr}[(\\sigma^\\Gamma)_-]+2\\operatorname{Tr}[(((\\sigma^\\Gamma)_-)^\\Gamma)_-].\n$$\n令 $\\nu=N(\\sigma)$ 和 $c_\\nu=\\sqrt{2\\nu(\\nu+1)}-\\nu$。Girard 与 Gour 在式（8）中猜想，每个两量子比特密度矩阵均满足\n$$\n\\frac{\\nu}{2}\\left(1+\\frac{c_\\nu}{\\sqrt{(1-c_\\nu)^2+c_\\nu^2}}\\right)\\le N_2(\\sigma).\n$$",
+      "title": "Girard 与 Gour 的固定负性下两量子比特双重负性下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-101902-248E-TwoQubitBinegativityLowerBoundAtFixedNegativity",
+  "review_scope": {
+    "boundary_cases": "The Lean premise includes N(σ)=0, where N₂(σ)=0 and the left side is zero. At N(σ)=1 the Bell-state endpoint gives equality.",
+    "correspondence": {
+      "conclusion": "For ν=N(σ), the complete left side of Eq. (8) is bounded above by N₂(σ).",
+      "correspondence": "The frozen source and Lean target use the same universal quantifier, state space, parameters and inequality direction. The argument of the denominator square root is strictly positive.",
+      "definitions": "The product basis is indexed by Fin 2 × Fin 2. The partial transpose, spectral negative part, real trace, negativity, binegativity and parameter c_ν have the paper's formulas.",
+      "hypotheses": "The sole premise is that σ is a positive semidefinite complex two-qubit matrix of trace one.",
+      "reviewer": "site-review-adWs6aRmlmshr4vlJsGroonfZSthz0pXFt2fn0r2H94",
+      "scope": "This target covers the universal inequality of Eq. (8), including zero negativity. The equality construction is established by the source's calculations. The fixed-concurrence, jointly fixed negativity and concurrence, and monotonicity questions have separate statements.",
+      "source_statement": "Girard and Gour, The binegativity of two qubits, arXiv:1701.02724v3, printed pp. 2–3, Eq. (8) and the following parameter definition, together with the definitions on p. 1 and Eq. (1)."
+    },
+    "dependencies": "The target imports Mathlib's matrix order and continuous functional calculus for the negative part. The submitted source target is independent of the TrureTuring proof.",
+    "domains": "The state is a 4×4 matrix over ℂ with rows and columns indexed by pairs from Fin 2. Negativity, binegativity, c_ν and the bound are real.",
+    "nonvacuity": "Both product and Bell projectors give valid trace-one positive semidefinite states. The state family of Eq. (6) attains the boundary throughout the negativity range.",
+    "preparer": "site-publication-15657445a7a7b810bfc9b2b86bceb42c012d5794",
+    "reviewer": "site-review-adWs6aRmlmshr4vlJsGroonfZSthz0pXFt2fn0r2H94",
+    "source_sha256": "9f9d41868f0ca3f0c3e404a6eb1a8a66950880c27e2f5cdf71962c25ab3fedcd",
+    "target_digest": "999323ac165eb5208a9e7be7f152f5858628446470fc050c11bcee45cc292cb9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mark W. Girard",
+      "Gilad Gour"
+    ],
+    "locator": "“Properties of and bounds for the binegativity,” printed pp. 2–3, paragraph introducing Eq. (8), the displayed inequality on p. 3, and the definition of its parameter immediately below.",
+    "path": "README.md",
+    "prior_credit": "Girard and Gour pose the universal lower bound in Eq. (8). They compute the negativity and binegativity of the family in Eqs. (5)–(7) and identify the member at negativity ν immediately below Eq. (8). The cited TrureTuring theorem proves the universal inequality. The equality family is recorded from the paper as written evidence.",
+    "revision": "15657445a7a7b810bfc9b2b86bceb42c012d5794",
+    "sha256": "9f9d41868f0ca3f0c3e404a6eb1a8a66950880c27e2f5cdf71962c25ab3fedcd"
+  },
+  "source_digest": "9f9d41868f0ca3f0c3e404a6eb1a8a66950880c27e2f5cdf71962c25ab3fedcd",
+  "sources": {
+    "README.md": {
+      "sha256": "9f9d41868f0ca3f0c3e404a6eb1a8a66950880c27e2f5cdf71962c25ab3fedcd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic\n\n/- Definitions follow TrureTuring's fixed-negativity result and supporting definitions at\n   319003fd4fb142c40fd66dcc33ac1295944461b1 (Apache-2.0). -/\n\nopen scoped MatrixOrder ComplexOrder\n\nabbrev GirardGour.TwoQubitMatrix := Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ\n\n/-- Partial transpose on the second qubit in the computational basis. -/\ndef GirardGour.partialTranspose (A : GirardGour.TwoQubitMatrix) : GirardGour.TwoQubitMatrix :=\n  fun (i, j) (k, l) => A (i, l) (k, j)\n\n/-- The negativity in the normalization of Girard and Gour. -/\nnoncomputable def GirardGour.negativity (σ : GirardGour.TwoQubitMatrix) : ℝ :=\n  2 * ((GirardGour.partialTranspose σ)⁻).trace.re\n\n/-- The binegativity of Girard and Gour, Eq. (1). -/\nnoncomputable def GirardGour.binegativity (σ : GirardGour.TwoQubitMatrix) : ℝ :=\n  let B := (GirardGour.partialTranspose σ)⁻\n  B.trace.re + 2 * ((GirardGour.partialTranspose B)⁻).trace.re\n\n/-- Girard and Gour, arXiv:1701.02724v3, Eq. (8), for every two-qubit state. -/\ndef wishpool_target_prop : Prop :=\n  ∀ σ : GirardGour.TwoQubitMatrix, (σ.PosSemidef ∧ σ.trace = 1) →\n    let ν := GirardGour.negativity σ\n    let c := Real.sqrt (2 * ν * (ν + 1)) - ν\n    ν / 2 * (1 + c / Real.sqrt ((1 - c) ^ 2 + c ^ 2)) ≤ GirardGour.binegativity σ\n",
+    "state": "preparing",
+    "target_digest": "999323ac165eb5208a9e7be7f152f5858628446470fc050c11bcee45cc292cb9"
+  },
+  "target_id": "proposition"
+}
