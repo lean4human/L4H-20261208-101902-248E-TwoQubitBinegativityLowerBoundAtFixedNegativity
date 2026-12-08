@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-101902-248E-TwoQubitBinegativityLowerBoundAtFixedNegativity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a two-qubit density matrix $\\sigma$, let $\\Gamma$ denote partial transposition on the second qubit and $X_-$ the positive semidefinite negative part of a Hermitian matrix $X$. Define the negativity and binegativity by\n$$\nN(\\sigma)=2\\operatorname{Tr}[(\\sigma^\\Gamma)_-],\\qquad\nN_2(\\sigma)=\\operatorname{Tr}[(\\sigma^\\Gamma)_-]+2\\operatorname{Tr}[(((\\sigma^\\Gamma)_-)^\\Gamma)_-].\n$$\nSet $\\nu=N(\\sigma)$ and $c_\\nu=\\sqrt{2\\nu(\\nu+1)}-\\nu$. Girard and Gour conjecture in Eq. (8) that every two-qubit density matrix satisfies\n$$\n\\frac{\\nu}{2}\\left(1+\\frac{c_\\nu}{\\sqrt{(1-c_\\nu)^2+c_\\nu^2}}\\right)\\le N_2(\\sigma).\n$$",
+          "title": "Girard and Gour’s two-qubit binegativity lower bound at fixed negativity",
+          "value": "The inequality determines the lower boundary of the negativity–binegativity plot in Fig. 2, using the two-qubit states from Eq. (6) that attain the boundary."
+        },
+        "zh": {
+          "statement": "设 $\\sigma$ 为两量子比特密度矩阵，$\\Gamma$ 表示对第二个量子比特取部分转置，$X_-$ 表示厄米矩阵 $X$ 的半正定负部。负性和双重负性的定义为\n$$\nN(\\sigma)=2\\operatorname{Tr}[(\\sigma^\\Gamma)_-],\\qquad\nN_2(\\sigma)=\\operatorname{Tr}[(\\sigma^\\Gamma)_-]+2\\operatorname{Tr}[(((\\sigma^\\Gamma)_-)^\\Gamma)_-].\n$$\n令 $\\nu=N(\\sigma)$ 和 $c_\\nu=\\sqrt{2\\nu(\\nu+1)}-\\nu$。Girard 与 Gour 在式（8）中猜想，每个两量子比特密度矩阵均满足\n$$\n\\frac{\\nu}{2}\\left(1+\\frac{c_\\nu}{\\sqrt{(1-c_\\nu)^2+c_\\nu^2}}\\right)\\le N_2(\\sigma).\n$$",
+          "title": "Girard 与 Gour 的固定负性下两量子比特双重负性下界",
+          "value": "该不等式结合式（6）中达到等号的两量子比特态，确定图 2 中负性与双重负性取值区域的下边界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mark W. Girard",
+          "Gilad Gour"
+        ],
+        "locator": "“Properties of and bounds for the binegativity,” printed pp. 2–3, paragraph introducing Eq. (8), the displayed inequality on p. 3, and the definition of its parameter immediately below.",
+        "path": "README.md",
+        "prior_credit": "Girard and Gour pose the universal lower bound in Eq. (8). They compute the negativity and binegativity of the family in Eqs. (5)–(7) and identify the member at negativity ν immediately below Eq. (8). The cited TrureTuring theorem proves the universal inequality. The equality family is recorded from the paper as written evidence.",
+        "revision": "15657445a7a7b810bfc9b2b86bceb42c012d5794",
+        "sha256": "9f9d41868f0ca3f0c3e404a6eb1a8a66950880c27e2f5cdf71962c25ab3fedcd"
+      },
+      "state": "preparing",
+      "target_digest": "999323ac165eb5208a9e7be7f152f5858628446470fc050c11bcee45cc292cb9"
+    }
+  }
 }
